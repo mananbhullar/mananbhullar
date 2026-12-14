@@ -4974,6 +4974,10 @@ print('wrote /404.html')
 _home = open(os.path.join(ROOT, 'index.html')).read()
 _home2 = re.sub(r'/assets/style\.css\?v=[0-9a-f]+', f'/assets/style.css?v={CSS_VERSION}', _home)
 _home2 = re.sub(r'/assets/site\.js\?v=[0-9a-f]+', f'/assets/site.js?v={JS_VERSION}', _home2)
+# Homepage "Recently Sold" strip: same SOLD_LISTINGS as /listings/, so the two never drift
+_home2 = re.sub(r'<!-- SOLD-STRIP:START -->.*?<!-- SOLD-STRIP:END -->',
+                lambda m: '<!-- SOLD-STRIP:START -->\n      ' + '\n      '.join(sold_card(i) for i in SOLD_LISTINGS) + '\n<!-- SOLD-STRIP:END -->',
+                _home2, count=1, flags=re.S)
 if _home2 != _home:
     open(os.path.join(ROOT, 'index.html'), 'w').write(_home2)
     print('synced asset versions into /index.html')

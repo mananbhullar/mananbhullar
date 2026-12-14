@@ -998,3 +998,16 @@ html{scroll-behavior:smooth;}
   .subhero .hero-ctas:has(.hero-stat-bar){justify-content:space-between;align-items:flex-end;text-align:left;}
   .subhero .hero-ctas:has(.hero-stat-bar) .hero-search{margin-left:0;margin-right:0;}
 }
+
+/* Homepage "Recently Sold" horizontal strip */
+.sold-strip-wrap{position:relative;}
+.sold-strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 16px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.3) transparent;}
+.sold-strip:focus-visible{outline:2px solid var(--accent-on-dark);outline-offset:4px;}
+.sold-strip .sold-card{flex:0 0 300px;scroll-snap-align:start;}
+.sold-strip-btn{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.35);background:rgba(18,18,18,0.88);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease,border-color .2s ease,opacity .2s ease;}
+.sold-strip-btn:hover{background:#000;border-color:#fff;}
+.sold-strip-btn[disabled]{opacity:0;pointer-events:none;}
+.sold-strip-btn.prev{left:-22px;}
+.sold-strip-btn.next{right:-22px;}
+@media (max-width:760px), (hover:none){.sold-strip-btn{display:none;}}
+@media (max-width:560px){.sold-strip .sold-card{flex-basis:82%;}}

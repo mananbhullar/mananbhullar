@@ -231,3 +231,21 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
 });
+
+// Homepage "Recently Sold" strip: arrow buttons scroll one view's width
+(function () {
+  var strip = document.querySelector('[data-sold-strip]');
+  if (!strip) return;
+  var prev = document.querySelector('[data-sold-strip-prev]');
+  var next = document.querySelector('[data-sold-strip-next]');
+  function step(dir) { strip.scrollBy({ left: dir * strip.clientWidth * 0.9, behavior: 'smooth' }); }
+  function update() {
+    if (prev) prev.disabled = strip.scrollLeft <= 4;
+    if (next) next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 4;
+  }
+  if (prev) prev.addEventListener('click', function () { step(-1); });
+  if (next) next.addEventListener('click', function () { step(1); });
+  strip.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
