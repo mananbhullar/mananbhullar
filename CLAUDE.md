@@ -67,13 +67,14 @@ asset paths like `/assets/style.css` need an actual server, not `file://`).
 
 ## Hard rules (client was explicit about these — do not violate)
 
-1. **"Coldwell Banker Universe Realty" appears only in the footer copyright line**
-   (shared footer, so it's on every page — client confirmed 2026-10-13 that this
-   is fine), alongside the real brokerage address:
-   `201-2010 E 48th Ave, Vancouver, BC V5P 1R8` (verified via BCFSA/REALTOR.ca).
-   Page body copy, titles, meta and JSON-LD must NOT name the brokerage. This was a
-   deliberate de-emphasis request — don't add it back into bio sections, credential
-   badges, page titles, etc.
+1. **"Coldwell Banker Universe Realty" must not appear anywhere on the site** (client
+   request 2026-12-13 — removed from the footer copyright line, the homepage footer's
+   brokerage address, the QR page meta description, and the Google follow-card search
+   link). Page body copy, titles, meta, JSON-LD and footers must NOT name the brokerage.
+   Note: Cloudflare Pages publishes the whole repo folder, so `_redirects` sends internal
+   files (this file, PRODUCT.md, DESIGN.md, *.py, .claude/) to the homepage — add any new
+   internal file there too.
+
 2. **Never announce "Realtor.ca" in visible copy.** The property search still
    functionally deep-links to Realtor.ca via `data-realtor-search` in site.js
    (no MLS feed exists yet), but no button text, headline, or disclaimer should

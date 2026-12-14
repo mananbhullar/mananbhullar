@@ -30,7 +30,7 @@ Static multi-page brochure/lead-gen site, no live MLS feed. "Search Properties" 
 - Plain HTML/CSS/JS: one `assets/style.css`, one `assets/site.js`, a Python static generator (`build.py`). No framework, no npm build step for the site itself. (Node/npm was installed this session only to run the Impeccable design tool — it is not part of the site's own stack.)
 - 138+ pages: homepage, buyer/seller flows, 16 commercial category pages, ~99 community/area pages, an early-stage blog (2 posts so far, ~16 more planned), legal stub pages.
 - Hard content rules that must always be preserved:
-  - "Coldwell Banker Universe Realty" appears exactly once site-wide (homepage footer copyright line only).
+  - The brokerage (Coldwell Banker Universe Realty) is not named anywhere on the site, footer included (client request 2026-12-13).
   - "Realtor.ca" must never appear in visible copy, even though search functionally deep-links there.
   - Two specific watermarked/copyrighted reference photos are permanently banned, regardless of how they're re-uploaded or re-cropped.
   - No fabricated statistics — every number is either verified or explicitly caveated as unavailable.

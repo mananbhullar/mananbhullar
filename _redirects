@@ -46,3 +46,15 @@
 # Intentionally left as 404 (GoDaddy app plumbing, never real content):
 # /directory, /fr-ca/directory, /directory/*/${...}, /favorites, /myagent,
 # /associatedagent*, /overlay, /accessibility-statement/
+
+# Internal project files: Cloudflare Pages publishes the whole repo folder, so send
+# these to the homepage instead of serving them (they hold private notes and tooling).
+/CLAUDE.md                         /                    301
+/PRODUCT.md                        /                    301
+/DESIGN.md                         /                    301
+/build.py                          /                    301
+/icons.py                          /                    301
+/indexnow.py                       /                    301
+/.gitignore                        /                    301
+/.claude/*                         /                    301
+/__pycache__/*                     /                    301
